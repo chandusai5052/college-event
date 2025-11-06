@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>College Event Management System</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-background: var(--color-cream-50);
+            --color-surface: var(--color-cream-100);
+            --color-text: var(--color-slate-900);
+            --color-text-secondary: var(--color-slate-500);
+            --color-primary: var(--color-teal-500);
+            --color-primary-hover: var(--color-teal-600);
+            --color-primary-active: var(--color-teal-700);
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-error: var(--color-red-500);
+            --color-success: var(--color-teal-500);
+            --color-warning: var(--color-orange-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+            --color-success-rgb: 33, 128, 141;
+            --color-error-rgb: 192, 21, 47;
+            --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-gray-400-rgb: 119, 124, 124;
+                --color-teal-300-rgb: 50, 184, 198;
+                --color-gray-300-rgb: 167, 169, 169;
+                --color-gray-200-rgb: 245, 245, 245;
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+                --color-primary: var(--color-teal-300);
+                --color-primary-hover: var(--color-teal-400);
+                --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+                --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+                --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+                --color-error: var(--color-red-400);
+                --color-success: var(--color-teal-300);
+                --color-warning: var(--color-orange-400);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+                --color-success-rgb: var(--color-teal-300-rgb);
+                --color-error-rgb: var(--color-red-400-rgb);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-20);
+        }
+
+        header {
+            background-color: var(--color-surface);
+            padding: var(--space-20) 0;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--space-32);
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-20);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-16);
+        }
+
+        .btn {
+            padding: var(--space-8) var(--space-16);
+            border-radius: var(--radius-base);
+            border: none;
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-normal) var(--ease-standard);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-btn-primary-text);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-secondary-hover);
+        }
+
+        .btn-small {
+            padding: var(--space-4) var(--space-12);
+            font-size: var(--font-size-sm);
+        }
+
+        .tabs {
+            display: flex;
+            gap: var(--space-8);
+            margin-bottom: var(--space-24);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .tab {
+            padding: var(--space-12) var(--space-20);
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .tab:hover {
+            color: var(--color-text);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-bottom: var(--space-20);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--duration-normal) var(--ease-standard);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-20);
+        }
+
+        .event-card {
+            position: relative;
+        }
+
+        .event-header {
+            margin-bottom: var(--space-12);
+        }
+
+        .event-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text);
+            margin-bottom: var(--space-4);
+        }
+
+        .event-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .event-description {
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            margin-bottom: var(--space-16);
+            line-height: 1.5;
+        }
+
+        .event-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--space-8);
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-4) var(--space-12);
+            border-radius: 999px;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+        }
+
+        .status-success {
+            background-color: rgba(var(--color-success-rgb), 0.15);
+            color: var(--color-success);
+            border: 1px solid rgba(var(--color-success-rgb), 0.25);
+        }
+
+        .status-error {
+            background-color: rgba(var(--color-error-rgb), 0.15);
+            color: var(--color-error);
+            border: 1px solid rgba(var(--color-error-rgb), 0.25);
+        }
+
+        .status-warning {
+            background-color: rgba(var(--color-orange-500-rgb), 0.15);
+            color: var(--color-warning);
+            border: 1px solid rgba(var(--color-orange-500-rgb), 0.25);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            color: var(--color-text);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--space-8) var(--space-12);
+            font-size: var(--font-size-base);
+            color: var(--color-text);
+            background-color: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            transition: border-color var(--duration-fast) var(--ease-standard);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus-ring);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+        }
+
+        .modal-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: var(--font-size-2xl);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: var(--color-text);
+        }
+
+        .vote-section {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .vote-count {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+        }
+
+        .registered-badge {
+            background-color: rgba(var(--color-success-rgb), 0.15);
+            color: var(--color-success);
+            padding: var(--space-4) var(--space-8);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 80px auto;
+        }
+
+        @media (max-width: 768px) {
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-16);
+            }
+
+            h1 {
+                font-size: var(--font-size-2xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="login-screen">
+        <div class="container">
+            <div class="card login-form">
+                <h2 style="margin-bottom: var(--space-24); text-align: center;">College Event Management</h2>
+                
+                <div class="tabs" style="margin-bottom: var(--space-24); border-bottom: 1px solid var(--color-border);">
+                    <button class="tab active" onclick="switchLoginTab('student')">Student Login</button>
+                    <button class="tab" onclick="switchLoginTab('admin')">Admin Login</button>
+                </div>
+
+                <form id="studentLoginForm" class="login-form-section">
+                    <div class="form-group">
+                        <label class="form-label">Student Name</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Enter your name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Roll Number</label>
+                        <input type="text" id="rollNumber" class="form-control" placeholder="Enter roll number" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Department</label>
+                        <select id="department" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="CSE">Computer Science Engineering</option>
+                            <option value="ECE">Electronics & Communication</option>
+                            <option value="MCA">Master of Computer Applications</option>
+                            <option value="MBA">Master of Business Administration</option>
+                            <option value="MECH">Mechanical Engineering</option>
+                            <option value="CIVIL">Civil Engineering</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login as Student</button>
+                </form>
+
+                <form id="adminLoginForm" class="login-form-section" style="display: none;">
+                    <div class="form-group">
+                        <label class="form-label">Admin Username</label>
+                        <input type="text" id="adminUsername" class="form-control" placeholder="Enter admin username" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Admin Password</label>
+                        <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login as Admin</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-app" style="display: none;">
+        <header>
+            <div class="header-content">
+                <h1>🎓 College Events</h1>
+                <div class="user-info">
+                    <span id="userDisplay"></span>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('events')">All Events</button>
+                <button class="tab" onclick="switchTab('registered')">My Registrations</button>
+                <button class="tab" onclick="switchTab('schedule')">Event Schedule</button>
+                <button class="tab" onclick="switchTab('admin')" style="display: none;" id="adminTab">Admin Panel</button>
+                <button class="tab" onclick="switchTab('data')" style="display: none;" id="dataTab">View All Data</button>
+                <button class="tab" onclick="switchTab('loginHistory')" style="display: none;" id="loginHistoryTab">Login History</button>
+            </div>
+
+            <div id="events-section" class="section active">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-24);">
+                    <h2>Upcoming Events</h2>
+                    <button class="btn btn-primary" onclick="openCreateModal()" id="createEventBtn" style="display: none;">+ Create Event</button>
+                </div>
+                <div id="eventsGrid" class="event-grid"></div>
+            </div>
+
+            <div id="registered-section" class="section">
+                <h2 style="margin-bottom: var(--space-24);">My Registered Events</h2>
+                <div id="registeredEvents"></div>
+            </div>
+
+            <div id="schedule-section" class="section">
+                <h2 style="margin-bottom: var(--space-24);">Event Schedule</h2>
+                <div id="scheduleView"></div>
+            </div>
+
+            <div id="admin-section" class="section">
+                <h2 style="margin-bottom: var(--space-24);">Admin Dashboard</h2>
+                
+                <div class="card" style="margin-bottom: var(--space-20);">
+                    <h3 style="margin-bottom: var(--space-16);">👥 Admin Management</h3>
+                    <button class="btn btn-primary" onclick="openAddAdminModal()">+ Add New Admin</button>
+                    
+                    <div style="margin-top: var(--space-20);">
+                        <h4 style="margin-bottom: var(--space-12); font-size: var(--font-size-base);">Current Admins (${adminCredentials.length})</h4>
+                        <div id="adminList"></div>
+                    </div>
+                </div>
+
+                <div class="card" id="adminStats"></div>
+            </div>
+
+            <div id="data-section" class="section">
+                <h2 style="margin-bottom: var(--space-24);">📊 All Stored Data</h2>
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-20);">
+                        <h3>Complete Database View</h3>
+                        <button class="btn btn-secondary" onclick="downloadAllData()">📥 Export as CSV</button>
+                    </div>
+                    <div id="allDataView"></div>
+                </div>
+            </div>
+
+            <div id="loginHistory-section" class="section">
+                <h2 style="margin-bottom: var(--space-24);">🔐 Login History & Analytics</h2>
+                
+                <div class="card" style="margin-bottom: var(--space-20);">
+                    <h3 style="margin-bottom: var(--space-16);">📊 Login Statistics</h3>
+                    <div id="loginStats"></div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-20);">
+                        <h3>Recent Login Activities</h3>
+                        <button class="btn btn-secondary" onclick="downloadLoginHistory()">📥 Export Login Data</button>
+                    </div>
+                    <div id="loginHistoryView"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extended Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Event Registration Details</h3>
+                <button class="close-btn" onclick="closeRegistrationModal()">&times;</button>
+            </div>
+            <form id="registrationForm">
+                <input type="hidden" id="regEventId" />
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="Enter your email" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="regMobile"
+                        class="form-control"
+                        placeholder="Enter your mobile number"
+                        pattern="[0-9]{10}"
+                        required
+                    />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">About You</label>
+                    <textarea
+                        id="regAbout"
+                        class="form-control"
+                        placeholder="Tell us something about yourself"
+                        rows="3"
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">Submit Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Admin Modal -->
+    <div id="addAdminModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Admin</h3>
+                <button class="close-btn" onclick="closeAddAdminModal()">&times;</button>
+            </div>
+            <form id="addAdminForm">
+                <div class="form-group">
+                    <label class="form-label">Admin Username</label>
+                    <input type="text" id="newAdminUsername" class="form-control" placeholder="Enter username" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Admin Password</label>
+                    <input type="password" id="newAdminPassword" class="form-control" placeholder="Enter password" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmAdminPassword"
+                        class="form-control"
+                        placeholder="Re-enter password"
+                        required
+                    />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">Add Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Create New Event</h3>
+                <button class="close-btn" onclick="closeCreateModal()">&times;</button>
+            </div>
+            <form id="createEventForm">
+                <div class="form-group">
+                    <label class="form-label">Event Name</label>
+                    <input type="text" id="eventName" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="eventDescription" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" id="eventDate" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Time</label>
+                    <input type="time" id="eventTime" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Venue</label>
+                    <input type="text" id="eventVenue" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Max Participants</label>
+                    <input type="number" id="eventMaxParticipants" class="form-control" min="1" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Database simulation using JavaScript objects
+        let currentUser = null;
+        let adminCredentials = [{ username: "chandu", password: "chandusai@52" }];
+        let loginHistory = []; // Track all login activities
+        let events = [
+            {
+                id: 1,
+                name: "Tech Fest 2025",
+                description:
+                    "Annual technology festival with coding competitions, workshops, and tech talks",
+                date: "2025-11-15",
+                time: "09:00",
+                venue: "Main Auditorium",
+                maxParticipants: 200,
+                registrations: [],
+                votes: 45,
+                votedBy: [],
+            },
+            {
+                id: 2,
+                name: "Cultural Night",
+                description: "Showcase your talent in dance, music, and drama performances",
+                date: "2025-11-20",
+                time: "18:00",
+                venue: "Open Air Theatre",
+                maxParticipants: 300,
+                registrations: [],
+                votes: 78,
+                votedBy: [],
+            },
+            {
+                id: 3,
+                name: "Sports Day",
+                description:
+                    "Inter-department sports competition including cricket, football, and athletics",
+                date: "2025-11-10",
+                time: "07:00",
+                venue: "Sports Ground",
+                maxParticipants: 500,
+                registrations: [],
+                votes: 92,
+                votedBy: [],
+            },
+        ];
+
+        // Login tab switching
+        function switchLoginTab(tabName) {
+            const tabs = document.querySelectorAll("#login-screen .tab");
+            tabs.forEach((tab) => tab.classList.remove("active"));
+            event.target.classList.add("active");
+
+            if (tabName === "student") {
+                document.getElementById("studentLoginForm").style.display = "block";
+                document.getElementById("adminLoginForm").style.display = "none";
+            } else {
+                document.getElementById("studentLoginForm").style.display = "none";
+                document.getElementById("adminLoginForm").style.display = "block";
+            }
+        }
+
+        // Student Login functionality
+        document
+            .getElementById("studentLoginForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("studentName").value;
+                const rollNumber = document.getElementById("rollNumber").value;
+                const department = document.getElementById("department").value;
+
+                // Record login activity
+                loginHistory.push({
+                    type: "Student",
+                    name: name,
+                    identifier: rollNumber,
+                    department: department,
+                    loginTime: new Date().toISOString(),
+                    ipAddress: "Local", // In real app, get actual IP
+                    userAgent: navigator.userAgent.substring(0, 50) + "...",
+                });
+
+                currentUser = {
+                    name: name,
+                    rollNumber: rollNumber,
+                    department: department,
+                    isAdmin: false,
+                };
+
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("main-app").style.display = "block";
+                document.getElementById("userDisplay").textContent = `${name} (${rollNumber})`;
+
+                // Hide admin tabs for students
+                document.getElementById("adminTab").style.display = "none";
+                document.getElementById("dataTab").style.display = "none";
+                document.getElementById("loginHistoryTab").style.display = "none";
+
+                // Hide create event button for students
+                document.getElementById("createEventBtn").style.display = "none";
+
+                renderEvents();
+                renderRegisteredEvents();
+                renderSchedule();
+            });
+
+        // Admin Login functionality
+        document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const username = document.getElementById("adminUsername").value;
+            const password = document.getElementById("adminPassword").value;
+
+            // Simple authentication (in real app, use secure backend)
+            const validAdmin = adminCredentials.find(
+                (admin) => admin.username === username && admin.password === password
+            );
+
+            if (validAdmin) {
+                // Record successful admin login
+                loginHistory.push({
+                    type: "Admin",
+                    name: username,
+                    identifier: username,
+                    department: "Administration",
+                    loginTime: new Date().toISOString(),
+                    ipAddress: "Local",
+                    userAgent: navigator.userAgent.substring(0, 50) + "...",
+                    status: "Success",
+                });
+
+                currentUser = {
+                    name: "Administrator",
+                    rollNumber: "ADMIN",
+                    department: "Administration",
+                    isAdmin: true,
+                };
+
+                document.getElementById("login-screen").style.display = "none";
+                document.getElementById("main-app").style.display = "block";
+                document.getElementById("userDisplay").textContent = `${currentUser.name}`;
+
+                // Show admin tabs for admins
+                document.getElementById("adminTab").style.display = "block";
+                document.getElementById("dataTab").style.display = "block";
+                document.getElementById("loginHistoryTab").style.display = "block";
+
+                // Show create event button for admins
+                document.getElementById("createEventBtn").style.display = "inline-flex";
+
+                renderEvents();
+                renderRegisteredEvents();
+                renderSchedule();
+                renderAdminStats();
+            } else {
+                // Record failed admin login attempt
+                loginHistory.push({
+                    type: "Admin",
+                    name: username,
+                    identifier: username,
+                    department: "Administration",
+                    loginTime: new Date().toISOString(),
+                    ipAddress: "Local",
+                    userAgent: navigator.userAgent.substring(0, 50) + "...",
+                    status: "Failed",
+                });
+
+                alert("❌ Invalid admin credentials! Please try again.");
+            }
+        });
+
+        function logout() {
+            currentUser = null;
+            document.getElementById("login-screen").style.display = "block";
+            document.getElementById("main-app").style.display = "none";
+            document.getElementById("loginForm")?.reset();
+        }
+
+        // Tab switching
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll(".tab");
+            const sections = document.querySelectorAll(".section");
+
+            tabs.forEach((tab) => tab.classList.remove("active"));
+            sections.forEach((section) => section.classList.remove("active"));
+
+            event.target.classList.add("active");
+            document.getElementById(`${tabName}-section`).classList.add("active");
+
+            if (tabName === "admin" && currentUser.isAdmin) {
+                renderAdminStats();
+                document.getElementById("loginHistoryTab").style.display = "block";
+            } else if (tabName === "data") {
+                renderAllData();
+            } else if (tabName === "loginHistory" && currentUser.isAdmin) {
+                renderLoginHistory();
+            }
+            // Show/hide admin-only tabs based on admin status
+            if (currentUser.isAdmin) {
+                document.getElementById("adminTab").style.display = "block";
+                document.getElementById("dataTab").style.display = "block";
+                document.getElementById("loginHistoryTab").style.display = "block";
+            }
+
+            // Show/hide create event button based on admin status
+            if (currentUser.isAdmin) {
+                document.getElementById("createEventBtn").style.display = "inline-flex";
+            }
+        }
+
+        // Render events
+        function renderEvents() {
+            const eventsGrid = document.getElementById("eventsGrid");
+            eventsGrid.innerHTML = "";
+
+            if (events.length === 0) {
+                eventsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <p>No events available yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            events.forEach((event) => {
+                const isRegistered = event.registrations.some(
+                    (r) => r.rollNumber === currentUser.rollNumber
+                );
+                const hasVoted = event.votedBy.includes(currentUser.rollNumber);
+                const isFull = event.registrations.length >= event.maxParticipants;
+                const eventDate = new Date(event.date + "T" + event.time);
+                const isPast = eventDate < new Date();
+
+                const card = document.createElement("div");
+                card.className = "card event-card";
+                card.innerHTML = `
+                    <div class="event-header">
+                        <h3 class="event-title">${event.name}</h3>
+                        <div class="event-date">📅 ${formatDate(event.date)} | ⏰ ${
+                    event.time
+                } | 📍 ${event.venue}</div>
+                    </div>
+                    <p class="event-description">${event.description}</p>
+                    <div class="event-footer">
+                        <div>
+                            ${
+                                currentUser.isAdmin
+                                    ? ""
+                                    : isRegistered
+                                    ? '<span class="registered-badge">✓ Registered</span>'
+                                    : `<button class="btn btn-primary btn-small" onclick="openRegistrationModal(${event.id})" ${
+                                          isFull || isPast ? "disabled" : ""
+                                      }>${
+                                          isFull
+                                              ? "Full"
+                                              : isPast
+                                              ? "Event Ended"
+                                              : "Register"
+                                      }</button>`
+                            }
+                        </div>
+                        <div class="vote-section">
+                            <span class="vote-count">👍 ${event.votes} votes</span>
+                            <button class="btn btn-secondary btn-small" onclick="voteEvent(${
+                                event.id
+                            })" ${
+                    hasVoted || currentUser.isAdmin ? "disabled" : ""
+                }>${hasVoted ? "Voted" : "Vote"}</button>
+                        </div>
+                    </div>
+                    <div style="margin-top: var(--space-12); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                        ${event.registrations.length} / ${event.maxParticipants} participants
+                    </div>
+                `;
+                eventsGrid.appendChild(card);
+            });
+        }
+
+        // Open registration modal
+        function openRegistrationModal(eventId) {
+            document.getElementById("regEventId").value = eventId;
+            document.getElementById("registrationForm").reset();
+            document.getElementById("registrationModal").classList.add("active");
+        }
+
+        // Close registration modal
+        function closeRegistrationModal() {
+            document.getElementById("registrationModal").classList.remove("active");
+        }
+
+        // Handle registration form submit
+        document
+            .getElementById("registrationForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const eventId = parseInt(document.getElementById("regEventId").value);
+                const email = document.getElementById("regEmail").value.trim();
+                const mobile = document.getElementById("regMobile").value.trim();
+                const about = document.getElementById("regAbout").value.trim();
+
+                const event = events.find((e) => e.id === eventId);
+                if (!event) {
+                    alert("Invalid event!");
+                    closeRegistrationModal();
+                    return;
+                }
+
+                // Check if already registered
+                if (
+                    event.registrations.some(
+                        (r) => r.rollNumber === currentUser.rollNumber
+                    )
+                ) {
+                    alert("You are already registered!");
+                    closeRegistrationModal();
+                    return;
+                }
+
+                // Check capacity
+                if (event.registrations.length >= event.maxParticipants) {
+                    alert("Sorry! This event is full.");
+                    closeRegistrationModal();
+                    return;
+                }
+
+                // Add registration with extended data
+                event.registrations.push({
+                    name: currentUser.name,
+                    rollNumber: currentUser.rollNumber,
+                    department: currentUser.department,
+                    email: email,
+                    mobile: mobile,
+                    about: about,
+                    registeredAt: new Date().toISOString(),
+                });
+
+                alert(`Successfully registered for ${event.name}!`);
+                closeRegistrationModal();
+                renderEvents();
+                renderRegisteredEvents();
+                renderSchedule();
+                if (currentUser.isAdmin) {
+                    renderAdminStats();
+                }
+            });
+
+        // Vote for event
+        function voteEvent(eventId) {
+            const event = events.find((e) => e.id === eventId);
+            if (!event) return;
+
+            if (event.votedBy.includes(currentUser.rollNumber)) {
+                alert("You have already voted for this event!");
+                return;
+            }
+
+            event.votes++;
+            event.votedBy.push(currentUser.rollNumber);
+            alert("Thank you for voting!");
+            renderEvents();
+            if (currentUser.isAdmin) {
+                renderAdminStats();
+            }
+        }
+
+        // Render registered events
+        function renderRegisteredEvents() {
+            const container = document.getElementById("registeredEvents");
+            const userEvents = events.filter((e) =>
+                e.registrations.some((r) => r.rollNumber === currentUser.rollNumber)
+            );
+
+            if (userEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <p>You haven't registered for any events yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = userEvents
+                .map(
+                    (event) => `
+                <div class="card">
+                    <h3 class="event-title">${event.name}</h3>
+                    <div class="event-date">📅 ${formatDate(event.date)} | ⏰ ${
+                        event.time
+                    } | 📍 ${event.venue}</div>
+                    <p style="margin-top: var(--space-12);">${event.description}</p>
+                    <div style="margin-top: var(--space-16);">
+                        <span class="status status-success">Confirmed</span>
+                    </div>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        // Render schedule
+        function renderSchedule() {
+            const container = document.getElementById("scheduleView");
+            const sortedEvents = [...events].sort(
+                (a, b) =>
+                    new Date(a.date + "T" + a.time) - new Date(b.date + "T" + b.time)
+            );
+
+            container.innerHTML = sortedEvents
+                .map((event) => {
+                    const eventDate = new Date(event.date + "T" + event.time);
+                    const isPast = eventDate < new Date();
+                    const isRegistered = event.registrations.some(
+                        (r) => r.rollNumber === currentUser.rollNumber
+                    );
+
+                    return `
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h3 class="event-title">${event.name}</h3>
+                                <div class="event-date">📅 ${formatDate(event.date)} | ⏰ ${event.time}</div>
+                                <div style="margin-top: var(--space-8); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                                    📍 ${event.venue}
+                                </div>
+                            </div>
+                            <div>
+                                ${
+                                    isPast
+                                        ? '<span class="status status-error">Completed</span>'
+                                        : '<span class="status status-success">Upcoming</span>'
+                                }
+                                ${
+                                    isRegistered
+                                        ? '<span class="registered-badge" style="margin-left: var(--space-8);">Registered</span>'
+                                        : ""
+                                }
+                            </div>
+                        </div>
+                    </div>
+                `;
+                })
+                .join("");
+        }
+
+        // Render admin list
+        function renderAdminList() {
+            const container = document.getElementById("adminList");
+            container.innerHTML = adminCredentials
+                .map(
+                    (admin, index) => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-12); border: 1px solid var(--color-border); border-radius: var(--radius-base); margin-bottom: var(--space-8);">
+                    <div>
+                        <strong style="font-size: var(--font-size-base);">${admin.username}</strong>
+                        <span style="margin-left: var(--space-8); font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            ${
+                                index === 0
+                                    ? "(Primary Admin)"
+                                    : ""
+                            }
+                        </span>
+                    </div>
+                    ${
+                        index > 0
+                            ? `
+                        <button class="btn btn-secondary btn-small" onclick="removeAdmin(${index})" style="background-color: var(--color-error); color: white;">
+                            Remove
+                        </button>
+                    `
+                            : ""
+                    }
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        // Add admin modal functions
+        function openAddAdminModal() {
+            document.getElementById("addAdminModal").classList.add("active");
+        }
+
+        function closeAddAdminModal() {
+            document.getElementById("addAdminModal").classList.remove("active");
+            document.getElementById("addAdminForm").reset();
+        }
+
+        // Add new admin
+        document
+            .getElementById("addAdminForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const username = document.getElementById("newAdminUsername").value;
+                const password = document.getElementById("newAdminPassword").value;
+                const confirmPassword = document.getElementById("confirmAdminPassword").value;
+
+                // Validation
+                if (password !== confirmPassword) {
+                    alert("❌ Passwords do not match!");
+                    return;
+                }
+
+                if (password.length < 6) {
+                    alert("❌ Password must be at least 6 characters long!");
+                    return;
+                }
+
+                // Check if username already exists
+                if (adminCredentials.some((admin) => admin.username === username)) {
+                    alert("❌ Username already exists!");
+                    return;
+                }
+
+                // Add new admin
+                adminCredentials.push({ username, password });
+                closeAddAdminModal();
+                renderAdminList();
+                alert("✅ New admin added successfully!");
+            });
+
+        // Remove admin
+        function removeAdmin(index) {
+            if (confirm("Are you sure you want to remove this admin?")) {
+                adminCredentials.splice(index, 1);
+                renderAdminList();
+                alert("✅ Admin removed successfully!");
+            }
+        }
+
+        // Admin statistics
+        function renderAdminStats() {
+            if (!currentUser.isAdmin) {
+                document.getElementById("adminStats").innerHTML = "<p>Admin access only</p>";
+                return;
+            }
+
+            renderAdminList();
+
+            const totalEvents = events.length;
+            const totalRegistrations = events.reduce((sum, e) => sum + e.registrations.length, 0);
+            const totalVotes = events.reduce((sum, e) => sum + e.votes, 0);
+
+            const statsHtml = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16); margin-bottom: var(--space-24);">
+                    <div class="card">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">Total Events</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">${totalEvents}</div>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">Total Registrations</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">${totalRegistrations}</div>
+                    </div>
+                    <div class="card">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8);">Total Votes</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">${totalVotes}</div>
+                    </div>
+                </div>
+                <h3 style="margin-bottom: var(--space-16);">Event Details</h3>
+                ${events
+                    .map(
+                        (event) => `
+                    <div class="card" style="margin-bottom: var(--space-16);">
+                        <h4 style="margin-bottom: var(--space-12);">${event.name}</h4>
+                        <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary); margin-bottom: var(--space-8);">
+                            Registrations: ${event.registrations.length} / ${event.maxParticipants} | Votes: ${event.votes}
+                        </p>
+                        ${
+                            event.registrations.length > 0
+                                ? `
+                            <details style="margin-top: var(--space-12);">
+                                <summary style="cursor: pointer; font-weight: var(--font-weight-medium);">View Registrations</summary>
+                                <div style="margin-top: var(--space-12);">
+                                    ${event.registrations
+                                        .map(
+                                            (r) => `
+                                        <div style="padding: var(--space-8); border-bottom: 1px solid var(--color-border);">
+                                            <strong>${r.name}</strong> - ${r.rollNumber} (${r.department})<br>
+                                            📧 ${r.email || "N/A"} | 📱 ${r.mobile || "N/A"}<br>
+                                            📝 ${r.about || "No additional info"}<br>
+                                            <small>Registered At: ${new Date(r.registeredAt).toLocaleString()}</small>
+                                        </div>
+                                    `
+                                        )
+                                        .join("")}
+                                </div>
+                            </details>
+                        `
+                                : '<p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">No registrations yet</p>'
+                        }
+                    </div>
+                `
+                    )
+                    .join("")}
+            `;
+
+            document.getElementById("adminStats").innerHTML = statsHtml;
+        }
+
+        // Modal functions for creating event
+        function openCreateModal() {
+            document.getElementById("createModal").classList.add("active");
+        }
+
+        function closeCreateModal() {
+            document.getElementById("createModal").classList.remove("active");
+            document.getElementById("createEventForm").reset();
+        }
+
+        // Create event
+        document
+            .getElementById("createEventForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const newEvent = {
+                    id: events.length + 1,
+                    name: document.getElementById("eventName").value,
+                    description: document.getElementById("eventDescription").value,
+                    date: document.getElementById("eventDate").value,
+                    time: document.getElementById("eventTime").value,
+                    venue: document.getElementById("eventVenue").value,
+                    maxParticipants: parseInt(document.getElementById("eventMaxParticipants").value),
+                    registrations: [],
+                    votes: 0,
+                    votedBy: [],
+                };
+
+                events.push(newEvent);
+                closeCreateModal();
+                renderEvents();
+                renderSchedule();
+                alert("Event created successfully!");
+            });
+
+        // Utility function
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { year: "numeric", month: "short", day: "numeric" };
+            return date.toLocaleDateString("en-US", options);
+        }
+
+        // Render all stored data
+        function renderAllData() {
+            const container = document.getElementById("allDataView");
+
+            let dataHtml = `
+                <div style="margin-bottom: var(--space-24);">
+                    <h4 style="margin-bottom: var(--space-12); color: var(--color-primary);">📋 Total Events: ${
+                        events.length
+                    }</h4>
+                    <p style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                        Total Registrations: ${events.reduce((sum, e) => sum + e.registrations.length, 0)} | 
+                        Total Votes: ${events.reduce((sum, e) => sum + e.votes, 0)}
+                    </p>
+                </div>
+            `;
+
+            events.forEach((event, index) => {
+                dataHtml += `
+                    <div class="card" style="margin-bottom: var(--space-20); background-color: var(--color-bg-${
+                        (index % 5) + 1
+                    });">
+                        <h4 style="margin-bottom: var(--space-12); color: var(--color-text);">
+                            ${index + 1}. ${event.name}
+                        </h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-12); margin-bottom: var(--space-16);">
+                            <div>
+                                <strong>📅 Date:</strong> ${formatDate(event.date)}<br>
+                                <strong>⏰ Time:</strong> ${event.time}<br>
+                                <strong>📍 Venue:</strong> ${event.venue}
+                            </div>
+                            <div>
+                                <strong>👥 Capacity:</strong> ${event.registrations.length} / ${
+                    event.maxParticipants
+                }<br>
+                                <strong>👍 Votes:</strong> ${event.votes}<br>
+                                <strong>📝 Status:</strong> ${
+                                    event.registrations.length >= event.maxParticipants
+                                        ? "Full"
+                                        : "Open"
+                                }
+                            </div>
+                        </div>
+                        
+                        ${
+                            event.registrations.length > 0
+                                ? `
+                            <h5 style="margin-bottom: var(--space-12); color: var(--color-success);">
+                                ✅ Registered Students (${event.registrations.length})
+                            </h5>
+                            <div style="background-color: var(--color-surface); border-radius: var(--radius-base); padding: var(--space-12); max-height: 300px; overflow-y: auto;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr style="border-bottom: 2px solid var(--color-border);">
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">#</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Name</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Roll Number</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Department</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Email</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Mobile</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">About</th>
+                                            <th style="text-align: left; padding: var(--space-8); font-size: var(--font-size-sm);">Registered At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${event.registrations
+                                            .map(
+                                                (reg, idx) => `
+                                            <tr style="border-bottom: 1px solid var(--color-border);">
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    idx + 1
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    reg.name
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm); font-family: monospace;">${
+                                                    reg.rollNumber
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    reg.department
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    reg.email || "N/A"
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    reg.mobile || "N/A"
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${
+                                                    reg.about || "No info"
+                                                }</td>
+                                                <td style="padding: var(--space-8); font-size: var(--font-size-sm);">${new Date(
+                                                    reg.registeredAt
+                                                ).toLocaleString()}</td>
+                                            </tr>
+                                        `
+                                            )
+                                            .join("")}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `
+                                : `
+                            <p style="padding: var(--space-12); background-color: var(--color-surface); border-radius: var(--radius-base); color: var(--color-text-secondary); font-size: var(--font-size-sm);">
+                                ℹ️ No registrations yet for this event
+                            </p>
+                        `
+                        }
+
+                        ${
+                            event.votedBy.length > 0
+                                ? `
+                            <div style="margin-top: var(--space-16);">
+                                <h5 style="margin-bottom: var(--space-8); color: var(--color-text-secondary);">
+                                    👍 Voted By (${event.votedBy.length})
+                                </h5>
+                                <div style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                                    ${event.votedBy.join(", ")}
+                                </div>
+                            </div>
+                        `
+                                : ""
+                        }
+                    </div>
+                `;
+            });
+
+            container.innerHTML = dataHtml;
+        }
+
+        // Download all data as CSV
+        function downloadAllData() {
+            let csvContent =
+                "Event Name,Description,Date,Time,Venue,Max Participants,Current Registrations,Votes,Student Name,Roll Number,Department,Email,Mobile,About,Registered At\n";
+
+            events.forEach((event) => {
+                if (event.registrations.length > 0) {
+                    event.registrations.forEach((reg) => {
+                        csvContent += `"${event.name}","${event.description}","${event.date}","${event.time}","${event.venue}",${event.maxParticipants},${event.registrations.length},${event.votes},"${reg.name}","${reg.rollNumber}","${reg.department}","${reg.email}","${reg.mobile}","${reg.about.replace(
+                            /"/g,
+                            '""'
+                        )}","${new Date(reg.registeredAt).toLocaleString()}"\n`;
+                    });
+                } else {
+                    csvContent += `"${event.name}","${event.description}","${event.date}","${event.time}","${event.venue}",${event.maxParticipants},0,${event.votes},"","","","","","",""\n`;
+                }
+            });
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute(
+                "download",
+                `event_registrations_${new Date().toISOString().split("T")[0]}.csv`
+            );
+            link.style.visibility = "hidden";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert("✅ Data exported successfully!");
+        }
+
+        // Render login history and statistics
+        function renderLoginHistory() {
+            if (!currentUser.isAdmin) {
+                return;
+            }
+
+            // Login Statistics
+            const totalLogins = loginHistory.length;
+            const studentLogins = loginHistory.filter((l) => l.type === "Student").length;
+            const adminLogins = loginHistory.filter(
+                (l) => l.type === "Admin" && l.status !== "Failed"
+            ).length;
+            const failedLogins = loginHistory.filter((l) => l.status === "Failed").length;
+            const uniqueStudents = [
+                ...new Set(loginHistory.filter((l) => l.type === "Student").map((l) => l.identifier)),
+            ].length;
+
+            // Recent activity (last 24 hours)
+            const last24Hours = new Date(Date.now() - 24 * 60 * 60 * 1000);
+            const recentLogins = loginHistory.filter((l) => new Date(l.loginTime) > last24Hours)
+                .length;
+
+            document.getElementById("loginStats").innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16);">
+                    <div class="card" style="background-color: var(--color-bg-1);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Total Logins</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">${totalLogins}</div>
+                    </div>
+                    <div class="card" style="background-color: var(--color-bg-3);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Student Logins</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-success);">${studentLogins}</div>
+                    </div>
+                    <div class="card" style="background-color: var(--color-bg-2);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Admin Logins</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-warning);">${adminLogins}</div>
+                    </div>
+                    <div class="card" style="background-color: var(--color-bg-4);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Failed Attempts</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-error);">${failedLogins}</div>
+                    </div>
+                    <div class="card" style="background-color: var(--color-bg-5);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Unique Students</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold);">${uniqueStudents}</div>
+                    </div>
+                    <div class="card" style="background-color: var(--color-bg-1);">
+                        <h4 style="color: var(--color-text-secondary); margin-bottom: var(--space-8); font-size: var(--font-size-sm);">Last 24 Hours</h4>
+                        <div style="font-size: var(--font-size-3xl); font-weight: var(--font-weight-bold); color: var(--color-primary);">${recentLogins}</div>
+                    </div>
+                </div>
+            `;
+
+            // Login History Table
+            const sortedHistory = [...loginHistory].sort(
+                (a, b) => new Date(b.loginTime) - new Date(a.loginTime)
+            );
+
+            if (sortedHistory.length === 0) {
+                document.getElementById("loginHistoryView").innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🔐</div>
+                        <p>No login history available yet</p>
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById("loginHistoryView").innerHTML = `
+                <div style="background-color: var(--color-surface); border-radius: var(--radius-base); padding: var(--space-16); max-height: 600px; overflow-y: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--color-border); background-color: var(--color-secondary);">
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">#</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Type</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Name</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">ID/Username</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Department</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Login Time</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Status</th>
+                                <th style="text-align: left; padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold);">Browser</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${sortedHistory
+                                .map(
+                                    (login, index) => `
+                                <tr style="border-bottom: 1px solid var(--color-border); ${login.status === "Failed" ? "background-color: rgba(var(--color-error-rgb), 0.05);" : ""}">
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm);">${
+                                        index + 1
+                                    }</td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm);">
+                                        <span class="status ${
+                                            login.type === "Admin" ? "status-warning" : "status-success"
+                                        }" style="font-size: var(--font-size-sm);">
+                                            ${login.type === "Admin" ? "👑" : "👤"} ${login.type}
+                                        </span>
+                                    </td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">${
+                                        login.name
+                                    }</td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm); font-family: monospace; color: var(--color-text-secondary);">${
+                                        login.identifier
+                                    }</td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm);">${
+                                        login.department
+                                    }</td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm);">
+                                        ${new Date(login.loginTime).toLocaleString("en-IN", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric",
+                                            hour: "2-digit",
+                                            minute: "2-digit",
+                                            second: "2-digit",
+                                        })}
+                                    </td>
+                                    <td style="padding: var(--space-12);">
+                                        <span class="status ${
+                                            login.status === "Failed" ? "status-error" : "status-success"
+                                        }" style="font-size: var(--font-size-sm);">
+                                            ${login.status === "Failed" ? "❌ Failed" : "✅ Success"}
+                                        </span>
+                                    </td>
+                                    <td style="padding: var(--space-12); font-size: var(--font-size-sm); color: var(--color-text-secondary); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${
+                                        login.userAgent
+                                    }">
+                                        ${login.userAgent}
+                                    </td>
+                                </tr>
+                            `
+                                )
+                                .join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // Download login history as CSV
+        function downloadLoginHistory() {
+            let csvContent =
+                "Type,Name,ID/Username,Department,Login Time,Status,IP Address,User Agent\n";
+
+            loginHistory.forEach((login) => {
+                csvContent += `"${login.type}","${login.name}","${login.identifier}","${login.department}","${new Date(
+                    login.loginTime
+                ).toLocaleString()}","${login.status || "Success"}","${login.ipAddress}","${login.userAgent}"\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute(
+                "download",
+                `login_history_${new Date().toISOString().split("T")[0]}.csv`
+            );
+            link.style.visibility = "hidden";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            alert("✅ Login history exported successfully!");
+        }
+
+        // Close modals on outside click
+        document
+            .getElementById("createModal")
+            .addEventListener("click", function (e) {
+                if (e.target === this) {
+                    closeCreateModal();
+                }
+            });
+
+        document
+            .getElementById("addAdminModal")
+            .addEventListener("click", function (e) {
+                if (e.target === this) {
+                    closeAddAdminModal();
+                }
+            });
+
+        document
+            .getElementById("registrationModal")
+            .addEventListener("click", function (e) {
+                if (e.target === this) {
+                    closeRegistrationModal();
+                }
+            });
+    </script>
+</body>
+</html>
